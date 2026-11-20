@@ -79,8 +79,8 @@ def style_base_layout():
                 line-height:1.1 !important;
                 margin-bottom:0rem !important;
             }
-            h4,p{
-                font-family:'Outfit',sans-serif;
+            h4,p,span{
+                font-family:'Cinzel',sans-serif;
             }
             button{
                 body-radius:1.5rem !important;
