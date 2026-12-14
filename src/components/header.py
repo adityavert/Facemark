@@ -1,7 +1,7 @@
 import streamlit as st
 def header_home():
     st.markdown(
-    "<h1 style='font-weight: bold;text-align:center;'>INSTANCE</h1>",
+    "<h1 style='font-weight: bold;text-align:center;'>FACEMARK</h1>",
     unsafe_allow_html=True
 )
 def header_dashboard():

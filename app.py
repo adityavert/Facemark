@@ -5,7 +5,7 @@ from src.screen.teacher_screen import teacher_screen
 from src.components.dialog_auto_enroll import auto_enroll_dialog
 def main():
     st.set_page_config(
-        page_title='Instance',
+        page_title='FaceMark',
         page_icon='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQioYu0CPJqD1UguQGE0bu9Mwg0wSobCCnQFTmVq65w-g&s=10'
     )
     if 'login_type' not in st.session_state:
