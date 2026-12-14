@@ -1,17 +1,18 @@
+
 import streamlit as st
 from PIL import Image
-
-if "attendance_images" not in st.session_state:
-    st.session_state.attendance_images = []
-
-if "photo_tab" not in st.session_state:
-    st.session_state.photo_tab = "camera"
 
 def set_tab(tab):
     st.session_state.photo_tab = tab
 
 @st.dialog("Add Photo")
 def add_photo_dialog():
+
+    if "attendance_images" not in st.session_state:
+        st.session_state.attendance_images = []
+
+    if "photo_tab" not in st.session_state:
+        st.session_state.photo_tab = "camera"
 
     st.write("Add Classroom photos to scan for attendance")
 
@@ -20,7 +21,7 @@ def add_photo_dialog():
     with t1:
         st.button(
             "Camera",
-            type="primary" if st.session_state.photo_tab == "camera" else "secondary",
+            type="primary" if st.session_state.get("photo_tab", "camera") == "camera" else "secondary",
             icon=":material/photo_camera:",
             width="stretch",
             on_click=set_tab,
@@ -30,7 +31,7 @@ def add_photo_dialog():
     with t2:
         st.button(
             "Upload",
-            type="primary" if st.session_state.photo_tab == "upload" else "secondary",
+            type="primary" if st.session_state.get("photo_tab", "camera") == "upload" else "secondary",
             icon=":material/upload:",
             width="stretch",
             on_click=set_tab,
@@ -70,5 +71,3 @@ def add_photo_dialog():
 
     if st.button("Done", type="primary", width="stretch"):
         st.rerun()
-
-    
