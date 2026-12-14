@@ -5,8 +5,8 @@ from src.screen.teacher_screen import teacher_screen
 from src.components.dialog_auto_enroll import auto_enroll_dialog
 def main():
     st.set_page_config(
-        page_title='AI Attendance',
-        page_icon='https://png.pngtree.com/png-clipart/20230805/original/pngtree-vector-logo-pencil-and-printing-for-college-college-open-library-vector-picture-image_9697317.png'
+        page_title='Instance',
+        page_icon='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQioYu0CPJqD1UguQGE0bu9Mwg0wSobCCnQFTmVq65w-g&s=10'
     )
     if 'login_type' not in st.session_state:
         st.session_state['login_type']= None
