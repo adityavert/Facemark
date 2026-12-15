@@ -1,15 +1,23 @@
 import streamlit as st
+from pathlib import Path
+
 from src.screen.home_screen import home_screen
 from src.screen.student_screen import student_screen
 from src.screen.teacher_screen import teacher_screen
 from src.components.dialog_auto_enroll import auto_enroll_dialog
+
+BASE_DIR = Path(__file__).resolve().parent
+ASSETS_DIR = BASE_DIR / "assets"
+
+
 def main():
     st.set_page_config(
-        page_title='FaceMark',
-        page_icon='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQioYu0CPJqD1UguQGE0bu9Mwg0wSobCCnQFTmVq65w-g&s=10'
+        page_title="FaceMark",
+        page_icon=str(ASSETS_DIR / "photo3.png")
     )
+
     if 'login_type' not in st.session_state:
-        st.session_state['login_type']= None
+        st.session_state['login_type'] = None
 
     match st.session_state['login_type']:
         case 'teacher':
@@ -18,11 +26,16 @@ def main():
             student_screen()
         case None:
             home_screen()
-    join_code=st.query_params.get('join_code')
+
+    join_code = st.query_params.get('join_code')
+
     if join_code:
-        if st.session_state.login_type!='student':
-            st.session_state.login_type='student'
+        if st.session_state.login_type != 'student':
+            st.session_state.login_type = 'student'
             st.rerun()
-        if st.session_state.get('is_logged_in') and st.session_state.get('user_role')=='student':
+
+        if st.session_state.get('is_logged_in') and st.session_state.get('user_role') == 'student':
             auto_enroll_dialog(join_code)
+
+
 main()
