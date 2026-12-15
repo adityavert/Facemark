@@ -1,9 +1,25 @@
 import streamlit as st
+from pathlib import Path
+import base64
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+ASSETS_DIR = BASE_DIR / "assets"
+
 def header_home():
+    image_path = ASSETS_DIR / "photo3.png"
+
+    with open(image_path, "rb") as f:
+        image = base64.b64encode(f.read()).decode()
+
     st.markdown(
-    "<h1 style='font-weight: bold;text-align:center;'>FACEMARK</h1>",
-    unsafe_allow_html=True
-)
+        f"""
+        <div style="width:100%; display:flex; justify-content:center;">
+            <img src="data:image/png;base64,{image}" width="150">
+        </div>
+        <h1 style="text-align:center; font-weight:bold;">FACEMARK</h1>
+        """,
+        unsafe_allow_html=True
+    )
 def header_dashboard():
 
     
